@@ -5,6 +5,7 @@ saves/
 __pycache__/
 *.pyc
 
-# Ejecutable generado con tools/crear_ejecutable.py (se sube a Releases, no al código)
+# Archivos temporales de la compilación del ejecutable
 build/
-dist/
+# El zip pesa más de 100 MB (límite de GitHub); se sube la carpeta dist/ToBeHeroX
+dist/*.zip

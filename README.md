@@ -7,9 +7,11 @@ Creado por **Eduardo Pedroza López** y **Rogelio Uriel Gutierrez Jimenez**.
 
 ### Opción 1: ejecutable de Windows (sin instalar Python)
 
-1. Descarga `ToBeHeroX.zip` desde la sección **Releases** del repositorio.
-2. Descomprímelo.
-3. Abre `ToBeHeroX\ToBeHeroX.exe`.
+El ejecutable ya está incluido en el repositorio, en la carpeta **`dist\ToBeHeroX`**.
+
+1. Descarga el repositorio: en GitHub, **Code → Download ZIP** (y descomprímelo) o con `git clone`.
+2. Entra a la carpeta **`dist`**, luego a **`ToBeHeroX`**.
+3. Abre **`ToBeHeroX.exe`**.
 
 La carpeta `assets` debe quedarse junto al `.exe`. Las partidas se guardan en la carpeta `saves`, que se crea junto al `.exe`. Para ver los videos y escuchar la música hace falta internet.
 
@@ -27,15 +29,7 @@ python -m pip install pyinstaller
 python tools/crear_ejecutable.py
 ```
 
-Al terminar, el ejecutable queda en **`dist\ToBeHeroX\ToBeHeroX.exe`**. Junto a él quedan las carpetas `_internal` y `assets`, que el juego necesita. En `dist\ToBeHeroX.zip` está la misma carpeta comprimida, lista para compartir o subir a Releases. La carpeta `dist` no se sube al repositorio.
-
-Para publicar el ejecutable en GitHub (sección **Releases**), con la versión que corresponda:
-
-```bash
-gh release create v2.0 dist/ToBeHeroX.zip --title "To Be Hero X: Hilos del Destino v2.0" --notes "Descomprime el zip y abre ToBeHeroX\ToBeHeroX.exe"
-```
-
-Si cambias el juego, vuelve a correr `python tools/crear_ejecutable.py` y publica un Release con un número nuevo (`v2.1`, `v2.2`…). El código se sigue subiendo con `git add`, `git commit` y `git push`.
+Al terminar, el ejecutable queda en **`dist\ToBeHeroX\ToBeHeroX.exe`**. Junto a él quedan las carpetas `_internal` y `assets`, que el juego necesita. En `dist\ToBeHeroX.zip` está la misma carpeta comprimida, para compartirla fuera de GitHub (el zip no se sube porque pasa de 100 MB).
 
 ### Opción 2: desde el código con Python
 
