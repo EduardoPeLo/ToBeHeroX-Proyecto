@@ -133,4 +133,5 @@ Lin Ling: Diálogo de un personaje.
 Después de editar, ejecuta `python tools/validar.py` para comprobar que todo sigue conectado.
 
 ---
-*To Be Hero X y sus personajes pertenecen a sus creadores (Li Haoling / bilibili / Fuji TV). Este proyecto escolar es de fans y no tiene fines de lucro. Los textos son una adaptación libre y resumida de la trama. *
+*To Be Hero X y sus personajes pertenecen a sus creadores (Li Haoling / bilibili / Fuji TV). Este proyecto escolar es de fans y no tiene fines de lucro. Los textos son una adaptación libre y resumida de la trama.*
+*Se recomienda ver la serie, está muy buena.*
