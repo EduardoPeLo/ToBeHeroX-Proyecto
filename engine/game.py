@@ -3,11 +3,16 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 from dataclasses import dataclass, field
 
 from engine.model import Node, Option
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if getattr(sys, "frozen", False):
+    # Ejecutable (.exe): las carpetas assets/ y saves/ están junto al .exe
+    ROOT = os.path.dirname(os.path.abspath(sys.executable))
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAVE_DIR = os.path.join(ROOT, "saves")
 GALLERY_FILE = os.path.join(SAVE_DIR, "galeria.json")
 

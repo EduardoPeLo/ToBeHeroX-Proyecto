@@ -47,8 +47,11 @@ def _spawn(vid: str, mode: str, title: str, vol: int, capture=False, extra=()) -
     if sys.platform == "win32":
         flags = 0x08000000  # CREATE_NO_WINDOW: sin consola extra
     try:
-        return subprocess.Popen([sys.executable, "-m", "engine.visor_web", vid, mode, title, str(vol),
-                                 *[str(e) for e in extra]],
+        if getattr(sys, "frozen", False):
+            cmd = [sys.executable, "--visor"]          # el propio .exe abre el visor
+        else:
+            cmd = [sys.executable, "-m", "engine.visor_web"]
+        return subprocess.Popen([*cmd, vid, mode, title, str(vol), *[str(e) for e in extra]],
                                 cwd=ROOT, creationflags=flags,
                                 stdout=subprocess.PIPE if capture else subprocess.DEVNULL,
                                 stderr=subprocess.DEVNULL)

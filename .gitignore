@@ -4,3 +4,7 @@ saves/
 # Archivos temporales de Python
 __pycache__/
 *.pyc
+
+# Ejecutable generado con tools/crear_ejecutable.py (se sube a Releases, no al código)
+build/
+dist/

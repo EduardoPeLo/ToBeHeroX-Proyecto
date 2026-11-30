@@ -50,16 +50,34 @@ def main():
         print(f"\n>> {node.ask}")
         for i, o in enumerate(opts, 1):
             print(f"  {i}. {o.text} {TAGS[o.tag] if hints else ''}")
-        while True:
-            a = input("> ").strip().lower()
-            if a == "q":
-                save_game(g.state, 9)
-                print("Partida guardada en el espacio 9 (usa --continuar).")
-                return
-            if a.isdigit() and 1 <= int(a) <= len(opts):
-                g.choose(opts[int(a) - 1])
-                break
+        eleccion = pedir_opcion(len(opts))
+        if eleccion == "q":
+            save_game(g.state, 9)
+            print("Partida guardada en el espacio 9 (usa --continuar).")
+            return
+        g.choose(opts[eleccion - 1])
         print()
+
+
+def pedir_opcion(n: int):
+    """Pide el número de una opción (1..n). Repite hasta recibir un dato válido.
+    Devuelve el número elegido o 'q' para guardar y salir."""
+    while True:
+        try:
+            a = input(f"Elige una opción (1-{n}) o 'q' para salir > ").strip().lower()
+        except EOFError:
+            return "q"
+        match a:
+            case "q" | "salir":
+                return "q"
+            case "" | "?" | "ayuda":
+                print(f"  Escribe solo el número de la opción, del 1 al {n}.")
+            case _ if a.isdigit() and 1 <= int(a) <= n:
+                return int(a)
+            case _ if a.isdigit():
+                print(f"  Opción inválida: {a} está fuera de rango. Elige un número del 1 al {n}.")
+            case _:
+                print(f"  Opción inválida: '{a}' no es un número. Elige un número del 1 al {n}.")
 
 
 if __name__ == "__main__":

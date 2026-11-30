@@ -10,6 +10,12 @@ import sys
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "--visor":
+        # Usado por el .exe para abrir el visor de videos en un proceso aparte.
+        del sys.argv[1]
+        from engine.visor_web import main as visor
+        visor()
+        return
     if "--consola" in sys.argv:
         from jugar_consola import main as consola
         consola()

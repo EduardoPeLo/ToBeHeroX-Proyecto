@@ -783,6 +783,9 @@ class App:
                             self.game.choose(opts[i])
                             self.autosave()
                             return "ok"
+                        self.show_toast(f"Opción inválida: elige del 1 al {len(opts)}")
+                    elif choosing and ev.unicode and ev.unicode.isalpha() and ev.key not in (pygame.K_p, pygame.K_h, pygame.K_m):
+                        self.show_toast(f"Opción inválida: elige del 1 al {len(opts)}")
                 if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1:
                     if choosing:
                         for b in buttons:

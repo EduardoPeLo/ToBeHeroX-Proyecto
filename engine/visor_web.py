@@ -63,6 +63,36 @@ class POINT(ctypes.Structure):
     _fields_ = [("x", ctypes.c_long), ("y", ctypes.c_long)]
 
 
+def _hide_from_taskbar(hwnd):
+    """Ventana de herramienta: no aparece como un programa aparte en la barra de tareas."""
+    u = ctypes.windll.user32
+    u.GetWindowLongPtrW.restype = ctypes.c_ssize_t
+    ex = u.GetWindowLongPtrW(ctypes.c_void_p(hwnd), -20)
+    ex = (ex | 0x00000080) & ~0x00040000  # WS_EX_TOOLWINDOW, sin WS_EX_APPWINDOW
+    u.ShowWindow(ctypes.c_void_p(hwnd), 0)
+    u.SetWindowLongPtrW(ctypes.c_void_p(hwnd), -20, ctypes.c_ssize_t(ex))
+    u.ShowWindow(ctypes.c_void_p(hwnd), 4)  # SW_SHOWNOACTIVATE
+
+
+def _find(uid):
+    u = ctypes.windll.user32
+    u.FindWindowW.restype = ctypes.c_void_p
+    for _ in range(300):
+        hwnd = u.FindWindowW(None, uid)
+        if hwnd:
+            return hwnd
+        time.sleep(.05)
+    return None
+
+
+def _hide_audio(uid):
+    """El soundtrack suena en una ventana fuera de la pantalla y sin botón en la barra de tareas."""
+    hwnd = _find(uid)
+    if hwnd:
+        _hide_from_taskbar(hwnd)
+        ctypes.windll.user32.SetWindowPos(ctypes.c_void_p(hwnd), None, -32000, -32000, 320, 200, 0x0004 | 0x0010)
+
+
 def _follow(win, uid, game, frac):
     """Mantiene la ventana del video encima del área reservada en la ventana del juego."""
     u = ctypes.windll.user32
@@ -78,6 +108,7 @@ def _follow(win, uid, game, frac):
     # La ventana del juego pasa a ser la 'dueña': el video queda siempre encima de ella
     # (y solo de ella), y se minimiza junto con el juego.
     u.SetWindowLongPtrW(ctypes.c_void_p(hwnd), -8, ctypes.c_void_p(game))
+    _hide_from_taskbar(hwnd)
     last = None
     while True:
         if not u.IsWindow(ctypes.c_void_p(game)):
@@ -123,8 +154,10 @@ def main():
     api = Api()
     follow = None
     if audio:
-        win = webview.create_window(title, url=path, js_api=api, width=320, height=200,
-                                    minimized=True, focus=False)
+        uid = f"tbhx_audio_{os.getpid()}"
+        win = webview.create_window(uid, url=path, js_api=api, width=320, height=200,
+                                    x=-32000, y=-32000, focus=False)
+        follow = lambda: _hide_audio(uid)  # noqa: E731
     elif widget:
         game = int(sys.argv[5])
         frac = [float(v) for v in sys.argv[6:10]]

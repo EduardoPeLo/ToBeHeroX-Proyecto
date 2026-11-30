@@ -5,9 +5,45 @@ Creado por **Eduardo Pedroza López** y **Rogelio Uriel Gutierrez Jimenez**.
 
 ## Cómo jugar
 
+### Opción 1: ejecutable de Windows (sin instalar Python)
+
+1. Descarga `ToBeHeroX.zip` desde la sección **Releases** del repositorio.
+2. Descomprímelo.
+3. Abre `ToBeHeroX\ToBeHeroX.exe`.
+
+La carpeta `assets` debe quedarse junto al `.exe`. Las partidas se guardan en la carpeta `saves`, que se crea junto al `.exe`. Para ver los videos y escuchar la música hace falta internet.
+
+El `.exe` no tiene firma digital, así que Windows puede avisar antes de abrirlo:
+- Si aparece **"Windows protegió tu PC"**, haz clic en **Más información → Ejecutar de todas formas**.
+- Si lo bloquea el **Control inteligente de aplicaciones** (Smart App Control), usa la opción 2.
+
+Para generar el ejecutable desde el código:
+
+```bash
+python -m pip install pyinstaller
+```
+
+```bash
+python tools/crear_ejecutable.py
+```
+
+Al terminar, el ejecutable queda en **`dist\ToBeHeroX\ToBeHeroX.exe`**. Junto a él quedan las carpetas `_internal` y `assets`, que el juego necesita. En `dist\ToBeHeroX.zip` está la misma carpeta comprimida, lista para compartir o subir a Releases. La carpeta `dist` no se sube al repositorio.
+
+Para publicar el ejecutable en GitHub (sección **Releases**), con la versión que corresponda:
+
+```bash
+gh release create v2.0 dist/ToBeHeroX.zip --title "To Be Hero X: Hilos del Destino v2.0" --notes "Descomprime el zip y abre ToBeHeroX\ToBeHeroX.exe"
+```
+
+Si cambias el juego, vuelve a correr `python tools/crear_ejecutable.py` y publica un Release con un número nuevo (`v2.1`, `v2.2`…). El código se sigue subiendo con `git add`, `git commit` y `git push`.
+
+### Opción 2: desde el código con Python
+
 ```bash
 python -m pip install -r requirements.txt
 ```
+
+Después, haz doble clic en **`Jugar.pyw`** o ejecuta:
 
 ```bash
 python main.py
@@ -80,6 +116,8 @@ story/finales.py      ← los 14 finales
 tools/validar.py      ← comprueba conteos, enlaces y que todos los finales se alcanzan
 tools/lista_assets.py ← genera la lista de archivos multimedia
 GUIA_DE_FINALES.md    ← cómo conseguir cada final (con spoilers)
+DEMOSTRACION_Y_EXPLICACION.md ← demostración de rutas y explicación técnica (criterio 2.4)
+tools/crear_ejecutable.py ← genera el .exe de Windows
 ```
 
 ## Editar la historia
